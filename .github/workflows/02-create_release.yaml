@@ -5,11 +5,11 @@ on:
     inputs:
       version:
         description: "Version number"
-        default: "0.3"
+        default: "1.0"
         required: false
       quality:
         description: "Quality level"
-        default: "rc"
+        default: "beta"
         required: false
 jobs:
   create_release:
@@ -24,7 +24,7 @@ jobs:
         id: calculate-tag
         run: |
           build_number="$(date +'%y%m%d%H%M')"
-          new_tag=v${{ github.event.inputs.version }}-${{ github.event.inputs.quality }}-${build_number} # e.g. v0.1-rc-101012
+          new_tag=v${{ github.event.inputs.version }}-${{ github.event.inputs.quality }}-${build_number} # e.g. v0.1-beta-101012
           echo "new_tag=$new_tag" >> $GITHUB_OUTPUT
           echo "release_date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
 
