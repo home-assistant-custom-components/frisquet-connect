@@ -32,7 +32,9 @@ jobs:
         env:
           FILENAME: frisquet_connect_yet_another_unofficial.zip
         run: |
-          zip -r "$FILENAME" custom_components/frisquet_connect
+          cd custom_components
+          zip -r "../$FILENAME" frisquet_connect
+          cd ..
           unzip -t "$FILENAME"
 
       - name: Create Release
