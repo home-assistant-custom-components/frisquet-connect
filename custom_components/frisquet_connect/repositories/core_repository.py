@@ -1,4 +1,6 @@
 import logging
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 import aiohttp
 from custom_components.frisquet_connect.domains.exceptions.call_api_exception import (
     CallApiException,
@@ -6,7 +8,6 @@ from custom_components.frisquet_connect.domains.exceptions.call_api_exception im
 from custom_components.frisquet_connect.domains.exceptions.forbidden_access_exception import (
     ForbiddenAccessException,
 )
-
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,6 +20,16 @@ DEFAULT_HEADERS = {
     "User-Agent": DEFAULT_USER_AGENT,
     "Connection": "keep-alive",
 }
+
+
+def _obfuscate_token_in_url(url: str) -> str:
+    parsed_url = urlsplit(url)
+    query_params = parse_qsl(parsed_url.query, keep_blank_values=True)
+    if not any(key == "token" for key, _ in query_params):
+        return url
+
+    obfuscated_params = [(key, "REDACTED" if key == "token" else value) for key, value in query_params]
+    return urlunsplit(parsed_url._replace(query=urlencode(obfuscated_params)))
 
 
 async def _async_call_api(url, method: str, params: dict = None, data_json: dict = None) -> dict:
@@ -43,7 +54,7 @@ async def _async_call_api(url, method: str, params: dict = None, data_json: dict
             else:
                 raise ValueError(f"Unsupported HTTP method: {method}")
 
-            _LOGGER.debug(f"API called with url: {response.request_info.url}")
+            _LOGGER.debug(f"API called with url: {_obfuscate_token_in_url(str(response.request_info.url))}")
             response.raise_for_status()
             return await response.json()
         except aiohttp.ClientResponseError as e:
@@ -67,7 +78,7 @@ async def async_do_websocket(url: str, params: dict, data_json: dict = None) -> 
     Returns:
         dict: The JSON response resulting from the WebSocket request.
     """
-    _LOGGER.debug(f"Calling WebSocket API: {url}")
+    _LOGGER.debug(f"Calling WebSocket API: {_obfuscate_token_in_url(url)}")
 
     async with aiohttp.ClientSession() as session:
         try:
