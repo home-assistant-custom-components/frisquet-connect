@@ -48,9 +48,9 @@ class DefaultClimateEntity(CoreEntity, ClimateEntity):
         self._attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.PRESET_MODE
         self._attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT, HVACMode.OFF]
 
-        self._attr_temperature_unit = "°C"
-        self._attr_target_temperature_low = 5
-        self._attr_target_temperature_high = 25
+        self._attr_native_temperature_unit = "°C"
+        self._attr_native_target_temperature_low = 5
+        self._attr_native_target_temperature_high = 25
 
     @property
     def zone(self) -> Zone:
@@ -62,7 +62,7 @@ class DefaultClimateEntity(CoreEntity, ClimateEntity):
         self._attr_preset_mode = preset_mode
         self._attr_hvac_mode = hvac_mode
 
-        self._attr_current_temperature = self.zone.detail.current_temperature
+        self._attr_native_current_temperature = self.zone.detail.current_temperature
         self._attr_native_target_temperature = get_target_temperature(self.zone)
         if self.zone.detail.target_temperature != get_target_temperature(self.zone):
             _LOGGER.warning(

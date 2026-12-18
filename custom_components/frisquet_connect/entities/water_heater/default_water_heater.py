@@ -17,7 +17,7 @@ class DefaultWaterHeaterEntity(CoreEntity, WaterHeaterEntity):
         self._attr_translation_key = WATER_HEATER_TRANSLATIONS_KEY
 
         self._attr_supported_features = WaterHeaterEntityFeature.OPERATION_MODE
-        self._attr_temperature_unit = "°C"
+        self._attr_native_temperature_unit = "°C"
         self._attr_operation_list = coordinator.data.available_sanitary_water_modes
 
     def update(self) -> None:
