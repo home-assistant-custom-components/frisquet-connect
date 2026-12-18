@@ -2,8 +2,8 @@ from datetime import datetime
 from decimal import Decimal
 import pytest
 
-from custom_components.frisquet_connect.domains.site.alarm import Alarm
-from custom_components.frisquet_connect.devices.frisquet_connect_coordinator import (
+from custom_components.frisquet_connect_premium.domains.site.alarm import Alarm
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_coordinator import (
     FrisquetConnectCoordinator,
 )
 from tests.utils import mock_endpoints, unstub_all
@@ -23,8 +23,8 @@ from homeassistant.components.climate.const import (
     PRESET_ACTIVITY,
 )
 
-from custom_components.frisquet_connect.climate import async_setup_entry
-from custom_components.frisquet_connect.const import (
+from custom_components.frisquet_connect_premium.climate import async_setup_entry
+from custom_components.frisquet_connect_premium.const import (
     DOMAIN,
     AlarmType,
     SanitaryWaterMode,
@@ -33,12 +33,12 @@ from custom_components.frisquet_connect.const import (
     ZoneMode,
     ZoneSelector,
 )
-from custom_components.frisquet_connect.domains.site.site import Site
-from custom_components.frisquet_connect.domains.site.zone import Zone
-from custom_components.frisquet_connect.entities.climate.default_climate import (
+from custom_components.frisquet_connect_premium.domains.site.site import Site
+from custom_components.frisquet_connect_premium.domains.site.zone import Zone
+from custom_components.frisquet_connect_premium.entities.climate.default_climate import (
     DefaultClimateEntity,
 )
-from custom_components.frisquet_connect.devices.frisquet_connect_device import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_device import (
     FrisquetConnectDevice,
 )
 from tests.conftest import async_core_setup_entry_with_site_id_mutated

@@ -5,7 +5,7 @@ import aiohttp
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from mockito import contains, unstub, when, ANY
-from custom_components.frisquet_connect.repositories.frisquet_connect_repository import (
+from custom_components.frisquet_connect_premium.repositories.frisquet_connect_repository import (
     AUTH_ENDPOINT,
     FRISQUET_CONNECT_WEBSOCKET_URL,
     ORDER_ENDPOINT,
@@ -181,5 +181,5 @@ def read_json_file_as_text(file_path) -> str:
 def read_translation_file(file: str, language: str = None) -> dict:
     if language:
         file = f"translations/{language}"
-    with open(f"custom_components/frisquet_connect/{file}.json", "r", encoding="utf-8") as file:
+    with open(f"custom_components/frisquet_connect_premium/{file}.json", "r", encoding="utf-8") as file:
         return json.loads(file.read())

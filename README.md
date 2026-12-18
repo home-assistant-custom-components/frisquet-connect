@@ -27,9 +27,14 @@ Frisquet Connect "Yet Another Unofficial" is available in HACS (Home Assistant C
 
 ### local install
 
-1. Copy the folder `frisquet_connect` into your `custom_components` folder<br>
+1. Copy the folder `frisquet_connect_premium` into your `custom_components` folder<br>
 2. Restart HA and add the integration `Frisquet Connect` from Device -> Add integration<br>
 3. Enter your credential (_email & password_)<br>
+
+> **Breaking change:** The integration domain changed from `frisquet_connect` to
+> `frisquet_connect_premium`. Existing configuration entries are not migrated
+> automatically; remove the old entry and add the integration again. Device
+> and entity identifiers may change.
 
 ## Features : Frisquet vs HA logic
 

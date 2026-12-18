@@ -1,0 +1,94 @@
+{
+    "title": "Frisquet Connect",
+    "config": {
+        "error": {
+            "invalid_credentials": "Invalid credentials"
+        },
+        "flow_title": "Frisquet Connect configuration",
+        "step": {
+            "user": {
+                "title": "Frisquet Connect 'Unofficial'",
+                "description": "Welcome to the configurator",
+                "data": {
+                    "email": "Email",
+                    "password": "Password",
+                    "selector": "Select the site"
+                }
+            }
+        }
+    },
+    "entity": {
+        "button": {
+            "refresh_data": {
+                "name": "Refresh data"
+            }
+        },
+        "water_heater": {
+            "default_water_heater": {
+                "name": "Water heater"
+            }
+        },
+        "sensor": {
+            "zone_exemption": {
+                "name": "Exemption - {zone_name}",
+                "state": {
+                    "comfort": "Comfort",
+                    "reduced": "Reduced",
+                    "none": "None"
+                }
+            },
+            "boiler_last_update": {
+                "name": "Last update from boiler"
+            },
+            "current_boiler_datetime": {
+                "name": "Current datetime of the boiler"
+            },
+            "default_alarm": {
+                "name": "Alert",
+                "state": {
+                    "no_alarm": "No alert in progress",
+                    "disconnected": "Frisquet Connect device disconnected",
+                    "unknown": "Unknown alert"
+                }
+            },
+            "inside_thermometer": {
+                "name": "Inside thermometer ({zone_name})"
+            },
+            "outside_thermometer": {
+                "name": "Outside thermometer"
+            },
+            "heating_consumption": {
+                "name": "Heating consumption"
+            },
+            "sanitary_consumption": {
+                "name": "Sanitary consumption"
+            }
+        },
+        "climate": {
+            "default_climate": {
+                "name": "Thermostat - {zone_name}",
+                "state_attributes": {
+                    "hvac_action": {
+                        "state": {
+                            "auto": "Auto",
+                            "heat": "Permanent",
+                            "off": "Frost protection"
+                        }
+                    },
+                    "preset_mode": {
+                        "state": {
+                            "auto": "Auto",
+                            "boost": "Boost",
+                            "home": "Comfort exemption",
+                            "away": "Reduced exemption",
+                            "comfort": "Comfort",
+                            "sleep": "Reduced",
+                            "eco": "Frost protection",
+                            "none": "No exemption"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-from custom_components.frisquet_connect.repositories.core_repository import (
+from custom_components.frisquet_connect_premium.repositories.core_repository import (
     _obfuscate_token_in_url,
 )
 

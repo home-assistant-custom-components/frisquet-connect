@@ -2,7 +2,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntry
 
-from custom_components.frisquet_connect.config_flow import FrisquetConnectFlow
+from custom_components.frisquet_connect_premium.config_flow import FrisquetConnectFlow
 from tests.utils import unstub_all
 
 

@@ -1,5 +1,5 @@
 import pytest
-from custom_components.frisquet_connect.const import (
+from custom_components.frisquet_connect_premium.const import (
     CLIMATE_TRANSLATIONS_KEY,
     SENSOR_CURRENT_BOILER_DATETIME_TRANSLATIONS_KEY,
     SENSOR_ALARM_TRANSLATIONS_KEY,

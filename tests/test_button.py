@@ -5,15 +5,15 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from custom_components.frisquet_connect.button import async_setup_entry
-from custom_components.frisquet_connect.const import DOMAIN
-from custom_components.frisquet_connect.devices.frisquet_connect_coordinator import (
+from custom_components.frisquet_connect_premium.button import async_setup_entry
+from custom_components.frisquet_connect_premium.const import DOMAIN
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_coordinator import (
     FrisquetConnectCoordinator,
 )
-from custom_components.frisquet_connect.devices.frisquet_connect_device import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_device import (
     FrisquetConnectDevice,
 )
-from custom_components.frisquet_connect.entities.button.refresh_data import (
+from custom_components.frisquet_connect_premium.entities.button.refresh_data import (
     RefreshDataButton,
 )
 from tests.utils import mock_endpoints, unstub_all

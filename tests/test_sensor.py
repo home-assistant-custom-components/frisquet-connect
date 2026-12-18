@@ -8,21 +8,21 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.components.sensor import SensorDeviceClass
 
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from custom_components.frisquet_connect.devices.frisquet_connect_coordinator import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_coordinator import (
     FrisquetConnectCoordinator,
 )
-from custom_components.frisquet_connect.entities.sensor.alarm import AlarmEntity
-from custom_components.frisquet_connect.entities.sensor.boiler_datetime import BoilerDateTime
-from custom_components.frisquet_connect.entities.sensor.core_consumption import CoreConsumption
-from custom_components.frisquet_connect.entities.sensor.core_thermometer import CoreThermometer
-from custom_components.frisquet_connect.entities.sensor.heating_consumption import HeatingConsumptionEntity
-from custom_components.frisquet_connect.entities.sensor.inside_thermometer import InsideThermometerEntity
-from custom_components.frisquet_connect.entities.sensor.last_update import LastUpdateEntity
-from custom_components.frisquet_connect.entities.sensor.outside_thermometer import OutsideThermometerEntity
-from custom_components.frisquet_connect.entities.sensor.sanitary_consumption import SanitaryConsumptionEntity
-from custom_components.frisquet_connect.entities.sensor.zone_exemption import ZoneExemptionEntity
-from custom_components.frisquet_connect.sensor import async_setup_entry
-from custom_components.frisquet_connect.const import (
+from custom_components.frisquet_connect_premium.entities.sensor.alarm import AlarmEntity
+from custom_components.frisquet_connect_premium.entities.sensor.boiler_datetime import BoilerDateTime
+from custom_components.frisquet_connect_premium.entities.sensor.core_consumption import CoreConsumption
+from custom_components.frisquet_connect_premium.entities.sensor.core_thermometer import CoreThermometer
+from custom_components.frisquet_connect_premium.entities.sensor.heating_consumption import HeatingConsumptionEntity
+from custom_components.frisquet_connect_premium.entities.sensor.inside_thermometer import InsideThermometerEntity
+from custom_components.frisquet_connect_premium.entities.sensor.last_update import LastUpdateEntity
+from custom_components.frisquet_connect_premium.entities.sensor.outside_thermometer import OutsideThermometerEntity
+from custom_components.frisquet_connect_premium.entities.sensor.sanitary_consumption import SanitaryConsumptionEntity
+from custom_components.frisquet_connect_premium.entities.sensor.zone_exemption import ZoneExemptionEntity
+from custom_components.frisquet_connect_premium.sensor import async_setup_entry
+from custom_components.frisquet_connect_premium.const import (
     DOMAIN,
     SENSOR_HEATING_CONSUMPTION_TRANSLATIONS_KEY,
     SENSOR_SANITARY_CONSUMPTION_TRANSLATIONS_KEY,
@@ -30,7 +30,7 @@ from custom_components.frisquet_connect.const import (
     ConsumptionType,
     ZoneExemptionType,
 )
-from custom_components.frisquet_connect.devices.frisquet_connect_device import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_device import (
     FrisquetConnectDevice,
 )
 from tests.conftest import async_core_setup_entry_with_site_id_mutated
@@ -71,7 +71,7 @@ async def test_async_setup_entry_success(
         ):
             assert False, f"Unknown entity type: {entity.__class__.__name__}"
 
-        with patch("custom_components.frisquet_connect.entities.sensor.core_consumption.datetime") as mocked_datetime:
+        with patch("custom_components.frisquet_connect_premium.entities.sensor.core_consumption.datetime") as mocked_datetime:
             mocked_datetime.now.return_value = datetime(2025, 1, 1)
             entity.update()
 

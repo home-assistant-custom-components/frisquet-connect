@@ -4,15 +4,15 @@ from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntry
 
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from custom_components.frisquet_connect.devices.frisquet_connect_coordinator import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_coordinator import (
     FrisquetConnectCoordinator,
 )
-from custom_components.frisquet_connect.entities.water_heater.default_water_heater import DefaultWaterHeaterEntity
-from custom_components.frisquet_connect.water_heater import async_setup_entry
-from custom_components.frisquet_connect.const import (
+from custom_components.frisquet_connect_premium.entities.water_heater.default_water_heater import DefaultWaterHeaterEntity
+from custom_components.frisquet_connect_premium.water_heater import async_setup_entry
+from custom_components.frisquet_connect_premium.const import (
     DOMAIN,
 )
-from custom_components.frisquet_connect.devices.frisquet_connect_device import (
+from custom_components.frisquet_connect_premium.devices.frisquet_connect_device import (
     FrisquetConnectDevice,
 )
 from tests.conftest import async_core_setup_entry_with_site_id_mutated
